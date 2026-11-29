@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cert, getApps, initializeApp } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
 import { FieldPath, getFirestore } from "firebase-admin/firestore";
-import { enforceTestWriterRateLimit } from "@/lib/test-writer-rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -65,64 +65,33 @@ export async function GET() {
 }
 
 export async function POST(request) {
-  const token = process.env.TEST_WRITER_TOKEN;
-  if (!token) return response({ ok: false, error: "Test backup authentication is not configured." }, 503);
+  let app;
+  try { app = getAdminApp(); }
+  catch (error) { return response({ ok: false, error: error.message }, 503); }
 
-  if (request.headers.get("authorization") !== `Bearer ${token}`) {
-    return response({ ok: false, error: "Unauthorized." }, 401);
-  }
+  const header = request.headers.get("authorization") || "";
+  if (!header.startsWith("Bearer ")) return response({ ok: false, error: "Firebase ID token required." }, 401);
+  const allowlist = (process.env.TEST_WRITER_ADMIN_UIDS || "").split(",").map((uid) => uid.trim()).filter(Boolean);
+  if (!allowlist.length) return response({ ok: false, error: "TEST_WRITER_ADMIN_UIDS is not configured." }, 503);
 
-  let db;
-  try {
-    db = getDb();
-  } catch (error) {
-    return response({ ok: false, error: error.message }, 503);
-  }
-
-  try {
-    const rateLimitResponse = await enforceTestWriterRateLimit(db);
-    if (rateLimitResponse) return rateLimitResponse;
-  } catch {
-    return response({ ok: false, error: "Test backup rate limiter unavailable; export was not run." }, 503);
-  }
+  let decoded;
+  try { decoded = await getAuth(app).verifyIdToken(header.slice(7), true); }
+  catch { return response({ ok: false, error: "Firebase ID token is invalid or expired." }, 401); }
+  if (!allowlist.includes(decoded.uid)) return response({ ok: false, error: "Administrator access is required." }, 403);
 
   let body;
-  try {
-    body = await request.json();
-  } catch {
-    return response({ ok: false, error: "Request body must be valid JSON." }, 400);
-  }
-  if (body?.action !== "export-products") {
-    return response({ ok: false, error: "Supported action: export-products." }, 400);
-  }
+  try { body = await request.json(); }
+  catch { return response({ ok: false, error: "Request body must be valid JSON." }, 400); }
+  if (body?.action !== "export-products") return response({ ok: false, error: "Supported action: export-products." }, 400);
 
   try {
-    const snapshot = await db.collection("products").orderBy(FieldPath.documentId()).get();
-    if (snapshot.size > MAX_EXPORT_DOCUMENTS) {
-      return response({ ok: false, error: `Export exceeds the ${MAX_EXPORT_DOCUMENTS}-document safety limit.`, count: snapshot.size }, 413);
-    }
-
-    const documents = snapshot.docs.map((doc) => ({
-      id: doc.id,
-      data: serialize(doc.data()),
-    }));
-    const payload = {
-      ok: true,
-      project: TEST_PROJECT_ID,
-      collection: "products",
-      count: documents.length,
-      exportedAt: new Date().toISOString(),
-      readOnly: true,
-      documents,
-    };
-
+    const snapshot = await getFirestore(app).collection("products").orderBy(FieldPath.documentId()).get();
+    if (snapshot.size > MAX_EXPORT_DOCUMENTS) return response({ ok: false, error: `Export exceeds the ${MAX_EXPORT_DOCUMENTS}-document safety limit.`, count: snapshot.size }, 413);
+    const documents = snapshot.docs.map((doc) => ({ id: doc.id, data: serialize(doc.data()) }));
+    const payload = { ok: true, project: TEST_PROJECT_ID, collection: "products", count: documents.length, exportedAt: new Date().toISOString(), readOnly: true, documents };
     return new Response(JSON.stringify(payload, null, 2), {
       status: 200,
-      headers: {
-        "Content-Type": "application/json; charset=utf-8",
-        "Content-Disposition": 'attachment; filename="oodlesnet-test-products-backup.json"',
-        "Cache-Control": "no-store, max-age=0",
-      },
+      headers: { "Content-Type": "application/json; charset=utf-8", "Content-Disposition": 'attachment; filename="oodlesnet-test-products-backup.json"', "Cache-Control": "no-store, max-age=0" },
     });
   } catch {
     return response({ ok: false, error: "TEST Firestore products export failed." }, 500);
