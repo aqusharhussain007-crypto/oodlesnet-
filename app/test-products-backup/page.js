@@ -11,6 +11,9 @@ export default function TestProductsBackupPage() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [count, setCount] = useState(null);
+  const [patch, setPatch] = useState(null);
+  const [patchName, setPatchName] = useState("");
+  const [preflight, setPreflight] = useState(null);
 
   async function signIn(event) {
     event.preventDefault();
@@ -47,6 +50,51 @@ export default function TestProductsBackupPage() {
       setStatus("Signed in. You can now download the TEST products backup.");
     } catch (error) {
       setStatus(error.message || "Sign-in failed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function selectPatch(event) {
+    const file = event.target.files?.[0];
+    setPatch(null);
+    setPreflight(null);
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (parsed.project !== "oodlesnet-test" || parsed.collection !== "products" ||
+          parsed.operation !== "merge-specs-only" || parsed.expectedProductCount !== 66 ||
+          parsed.patchCount !== 58 || !Array.isArray(parsed.documents) || parsed.documents.length !== 58) {
+        throw new Error("This is not the expected 58-product TEST specifications patch.");
+      }
+      setPatch(parsed);
+      setPatchName(file.name);
+      setStatus("Patch file loaded. Run the dry-run preflight before applying.");
+    } catch (error) {
+      setStatus(error.message || "Could not read patch JSON.");
+    }
+  }
+
+  async function runPatch(action) {
+    if (!idToken || !patch) return;
+    if (action === "apply" && !window.confirm("Apply 58 specifications-only updates to TEST Firestore? Other product fields will not be targeted.")) return;
+    setBusy(true);
+    setStatus(action === "dry-run" ? "Checking all 66 TEST products; no writes will occur…" : "Applying specifications-only updates to TEST Firestore…");
+    try {
+      const response = await fetch("/api/test-specifications-import", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + idToken },
+        body: JSON.stringify({ action, patch, confirmApply: action === "apply" }),
+        cache: "no-store",
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || "Specifications operation failed.");
+      setPreflight(result);
+      setStatus(action === "dry-run"
+        ? "Dry-run passed. No Firestore records were changed. Review the result, then confirm apply if ready."
+        : "Specifications patch applied and verified on TEST Firestore.");
+    } catch (error) {
+      setStatus(error.message || "Specifications operation failed.");
     } finally {
       setBusy(false);
     }
@@ -107,13 +155,27 @@ export default function TestProductsBackupPage() {
         ) : (
           <section>
             <p>Authentication successful. Password cleared.</p>
-            <button type="button" disabled={busy} onClick={downloadBackup} style={{ width: "100%", padding: 15, border: 0, borderRadius: 10, background: "#16b8a6", color: "#04131b", fontWeight: 700 }}>{busy ? "Exporting…" : "Download TEST products backup"}</button>
-            <button type="button" disabled={busy} onClick={() => { setIdToken(""); setEmail(""); setStatus("Signed out."); }} style={{ marginTop: 10, padding: 10 }}>Sign out</button>
+            <h2 style={{ marginTop: 22 }}>1. Backup</h2>
+            <button type="button" disabled={busy} onClick={downloadBackup} style={{ width: "100%", padding: 15, border: 0, borderRadius: 10, background: "#16b8a6", color: "#04131b", fontWeight: 700 }}>{busy ? "Working…" : "Download TEST products backup"}</button>
+            <h2 style={{ marginTop: 26 }}>2. Specifications-only patch</h2>
+            <p style={{ color: "#b8c8da", lineHeight: 1.5 }}>Select the reviewed JSON patch (58 products). The dry-run checks all 66 document IDs and names before any write.</p>
+            <input type="file" accept=".json,application/json" onChange={selectPatch} disabled={busy} style={{ display: "block", width: "100%", margin: "12px 0", color: "#e8f2ff" }} />
+            {patch && <p style={{ color: "#5ee6b8" }}>Loaded: {patchName} · {patch.documents.length} specifications updates</p>}
+            <button type="button" disabled={busy || !patch} onClick={() => runPatch("dry-run")} style={{ width: "100%", padding: 14, border: "1px solid #42c9bd", borderRadius: 10, background: "transparent", color: "#8cece1", fontWeight: 700 }}>Run dry-run preflight</button>
+            {preflight?.mode === "dry-run" && <div style={{ marginTop: 12, padding: 12, border: "1px solid #287d68", borderRadius: 10 }}>
+              <strong>Preflight passed</strong>
+              <p>TEST products: {preflight.liveProductCount} · Patches: {preflight.patchesValidated}</p>
+              <p>IDs matched: {String(preflight.allDocumentIdsMatched)} · Names matched: {String(preflight.allProductNamesMatched)}</p>
+              <p>Only specs targeted; other fields preserved.</p>
+            </div>}
+            <button type="button" disabled={busy || !patch || preflight?.mode !== "dry-run"} onClick={() => runPatch("apply")} style={{ width: "100%", marginTop: 12, padding: 15, border: 0, borderRadius: 10, background: busy ? "#526b85" : "#d97706", color: "#111827", fontWeight: 800 }}>Confirm and apply to TEST</button>
+            {preflight?.mode === "applied" && <p style={{ color: "#5ee6b8" }}>Updated: {preflight.updated} · Verified: {preflight.verified}</p>}
+            <button type="button" disabled={busy} onClick={() => { setIdToken(""); setEmail(""); setPatch(null); setPreflight(null); setStatus("Signed out."); }} style={{ marginTop: 18, padding: 10 }}>Sign out</button>
           </section>
         )}
         <p role="status" style={{ marginTop: 18, lineHeight: 1.6, overflowWrap: "anywhere" }}>{status}</p>
         {count !== null && <p style={{ color: "#5ee6b8", fontWeight: 700 }}>Validated documents: {count}</p>}
-        <p style={{ marginTop: 24, fontSize: 13, color: "#91a6bc", lineHeight: 1.5 }}>Your password is sent directly to Firebase Authentication and cleared after sign-in. The ID token stays in page memory and is sent only to this read-only TEST endpoint. Never share credentials in chat.</p>
+        <p style={{ marginTop: 24, fontSize: 13, color: "#91a6bc", lineHeight: 1.5 }}>Your password is sent directly to Firebase Authentication and cleared after sign-in. The ID token stays in page memory and is sent only to authenticated TEST endpoints. The specifications importer is TEST-only and targets only the specs field. Never share credentials in chat.</p>
       </section>
     </main>
   );
