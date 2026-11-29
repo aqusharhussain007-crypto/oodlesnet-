@@ -64,8 +64,8 @@ export default function TestProductsBackupPage() {
       const parsed = JSON.parse(await file.text());
       if (parsed.project !== "oodlesnet-test" || parsed.collection !== "products" ||
           parsed.operation !== "merge-specs-only" || parsed.expectedProductCount !== 66 ||
-          parsed.patchCount !== 58 || !Array.isArray(parsed.documents) || parsed.documents.length !== 58) {
-        throw new Error("This is not the expected 58-product TEST specifications patch.");
+          !Number.isInteger(parsed.patchCount) || parsed.patchCount < 1 || parsed.patchCount > 66 || !Array.isArray(parsed.documents) || parsed.documents.length !== parsed.patchCount) {
+        throw new Error("Invalid TEST specifications patch. It must contain 1–66 unique product updates.");
       }
       setPatch(parsed);
       setPatchName(file.name);
@@ -77,7 +77,7 @@ export default function TestProductsBackupPage() {
 
   async function runPatch(action) {
     if (!idToken || !patch) return;
-    if (action === "apply" && !window.confirm("Apply 58 specifications-only updates to TEST Firestore? Other product fields will not be targeted.")) return;
+    if (action === "apply" && !window.confirm("Apply " + patch.documents.length + " specifications-only updates to TEST Firestore? Other product fields will not be targeted.")) return;
     setBusy(true);
     setStatus(action === "dry-run" ? "Checking all 66 TEST products; no writes will occur…" : "Applying specifications-only updates to TEST Firestore…");
     try {
@@ -158,7 +158,7 @@ export default function TestProductsBackupPage() {
             <h2 style={{ marginTop: 22 }}>1. Backup</h2>
             <button type="button" disabled={busy} onClick={downloadBackup} style={{ width: "100%", padding: 15, border: 0, borderRadius: 10, background: "#16b8a6", color: "#04131b", fontWeight: 700 }}>{busy ? "Working…" : "Download TEST products backup"}</button>
             <h2 style={{ marginTop: 26 }}>2. Specifications-only patch</h2>
-            <p style={{ color: "#b8c8da", lineHeight: 1.5 }}>Select the reviewed JSON patch (58 products). The dry-run checks all 66 document IDs and names before any write.</p>
+            <p style={{ color: "#b8c8da", lineHeight: 1.5 }}>Select the reviewed JSON patch (1–66 products). The dry-run checks every included document ID and name against all 66 TEST products before any write.</p>
             <input type="file" accept=".json,application/json" onChange={selectPatch} disabled={busy} style={{ display: "block", width: "100%", margin: "12px 0", color: "#e8f2ff" }} />
             {patch && <p style={{ color: "#5ee6b8" }}>Loaded: {patchName} · {patch.documents.length} specifications updates</p>}
             <button type="button" disabled={busy || !patch} onClick={() => runPatch("dry-run")} style={{ width: "100%", padding: 14, border: "1px solid #42c9bd", borderRadius: 10, background: "transparent", color: "#8cece1", fontWeight: 700 }}>Run dry-run preflight</button>
