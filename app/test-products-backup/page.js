@@ -101,7 +101,7 @@ export default function TestProductsBackupPage() {
         {!idToken ? (
           <form onSubmit={signIn} style={{ display: "grid", gap: 12 }}>
             <label>Email<input required type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} style={{ display: "block", boxSizing: "border-box", width: "100%", padding: 14, marginTop: 6, borderRadius: 9 }} /></label>
-            <label>Password<input required type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} style={{ display: "block", boxSizing: "border-box", width: "100%", padding: 14, marginTop: 6, borderRadius: 9 }} /></label>
+            <label htmlFor="test-backup-password">Password</label><input id="test-backup-password" name="test-backup-password" required type="password" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={password} onChange={(event) => setPassword(event.target.value)} onFocus={() => setStatus("Type your TEST Firebase password here. Password-manager autofill is disabled for this field.")} style={{ display: "block", boxSizing: "border-box", width: "100%", minHeight: 58, padding: 14, marginTop: 6, borderRadius: 9, background: "#ffffff", color: "#111827", fontSize: 18, opacity: 1, WebkitTextFillColor: "#111827" }} />
             <button disabled={busy} type="submit" style={{ padding: 15, border: 0, borderRadius: 10, background: "#2563eb", color: "white", fontWeight: 700 }}>{busy ? "Signing in…" : "Sign in"}</button>
           </form>
         ) : (
