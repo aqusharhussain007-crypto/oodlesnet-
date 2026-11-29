@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 const PROJECT = "oodlesnet-test";
 const EXPECTED_TOTAL = 66;
-const MAX_PATCHES = 58;
+const MAX_PATCHES = EXPECTED_TOTAL;
 const MAX_BODY_BYTES = 1_000_000;
 
 function fail(message, status = 400, extra = {}) {
@@ -43,8 +43,9 @@ async function requireAdmin(request, app) {
 function validPatchFile(file) {
   if (!file || file.project !== PROJECT || file.collection !== "products" ||
       file.operation !== "merge-specs-only" || file.expectedProductCount !== EXPECTED_TOTAL ||
-      file.patchCount !== MAX_PATCHES || file.preserveAllOtherFields !== true ||
-      !Array.isArray(file.documents) || file.documents.length !== MAX_PATCHES) {
+      !Number.isInteger(file.patchCount) || file.patchCount < 1 || file.patchCount > MAX_PATCHES ||
+      file.preserveAllOtherFields !== true || !Array.isArray(file.documents) ||
+      file.documents.length !== file.patchCount) {
     return "Patch file header or document count is invalid.";
   }
   const ids = new Set();
@@ -61,7 +62,7 @@ export async function GET() {
   return NextResponse.json({
     ok: true, service: "oodlesnet-test-specifications-importer",
     projectLocked: PROJECT, collection: "products",
-    expectedProductCount: EXPECTED_TOTAL, expectedPatchCount: MAX_PATCHES,
+    expectedProductCount: EXPECTED_TOTAL, maxPatchCount: MAX_PATCHES,
     mode: "dry-run by default", updateScope: ["specs"],
     productionWrites: false,
   }, { headers: { "Cache-Control": "no-store" } });
