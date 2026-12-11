@@ -20,7 +20,7 @@ export default function Footer() {
       {/* Copyright */}
       <div style={{ fontSize: "1rem", fontWeight: 500, opacity: 0.9 }}>
         © {new Date().getFullYear()}{" "}
-        <span style={{ color: "#00c9ff" }}>OodlesNet</span>. All Rights Reserved.
+        <span style={{ color: "#00c9ff" }}>Store Chowk</span>. All Rights Reserved.
       </div>
 
       {/* Affiliate Disclaimer */}
@@ -35,7 +35,7 @@ export default function Footer() {
           lineHeight: 1.4,
         }}
       >
-        Some links on OodlesNet are affiliate links, which means we may earn a
+        Some links on Store Chowk are affiliate links, which means we may earn a
         commission if you make a purchase—at no additional cost to you. Prices
         and availability are subject to change.
       </div>
