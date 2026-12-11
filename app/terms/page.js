@@ -18,7 +18,7 @@ export default function TermsPage() {
 
       <div style={cardStyle}>
         <p>
-          By accessing or using <strong>Oodlesnet</strong>, you agree to comply
+          By accessing or using <strong>Store Chowk</strong>, you agree to comply
           with these Terms & Conditions.
         </p>
       </div>
@@ -26,7 +26,7 @@ export default function TermsPage() {
       <div style={cardStyle}>
         <h3>Service Nature</h3>
         <p>
-          Oodlesnet is a price comparison platform. We do not sell products
+          Store Chowk is a price comparison platform. We do not sell products
           directly.
         </p>
       </div>
@@ -42,7 +42,7 @@ export default function TermsPage() {
       <div style={cardStyle}>
         <h3>External Links</h3>
         <p>
-          We are not responsible for third-party websites linked from Oodlesnet.
+          We are not responsible for third-party websites linked from Store Chowk.
         </p>
       </div>
 
