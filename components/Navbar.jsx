@@ -79,7 +79,7 @@ export default function Navbar() {
           }}
         >
           <Image
-            src="/logo.png"
+            src="/storechowk-logo.svg"
             alt="Store Chowk"
             width={170}
             height={56}
