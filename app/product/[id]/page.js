@@ -21,8 +21,8 @@ export async function generateMetadata({ params }) {
 
   if (!product) {
     return {
-      title: "Product Not Found | OodlesNet",
-      description: "This product could not be found on OodlesNet.",
+      title: "Product Not Found | Store Chowk",
+      description: "This product could not be found on Store Chowk.",
       robots: { index: false, follow: true },
     };
   }
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }) {
   const description = (
     sourceDescription
       ? `Compare prices for ${productName}. ${sourceDescription}`
-      : `Compare ${productName} prices across online stores in India and discover available deals on OodlesNet.`
+      : `Compare ${productName} prices across online stores in India and discover available deals on Store Chowk.`
   ).slice(0, 160);
 
   const canonical = `/product/${encodeURIComponent(params.id)}`;
