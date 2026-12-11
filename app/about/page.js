@@ -36,7 +36,7 @@ export default function AboutPage() {
           fontWeight: 800,
         }}
       >
-        About Oodlesnet
+        About Store Chowk
       </h1>
 
       <p
@@ -53,7 +53,7 @@ export default function AboutPage() {
 
       <div style={cardStyle}>
         <p style={{ fontSize: "1.05rem", lineHeight: 1.7 }}>
-          Oodlesnet is a smart product comparison platform that helps you find
+          Store Chowk is a smart product comparison platform that helps you find
           the best prices across multiple online stores in one place.
         </p>
       </div>
