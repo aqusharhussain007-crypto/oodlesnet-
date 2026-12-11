@@ -18,7 +18,7 @@ export default function DisclaimerPage() {
 
       <div style={cardStyle}>
         <p>
-          Oodlesnet is provided for informational purposes only. We do not
+          Store Chowk is provided for informational purposes only. We do not
           guarantee accuracy, completeness, or reliability of listed prices.
         </p>
       </div>
@@ -39,7 +39,7 @@ export default function DisclaimerPage() {
 
       <div style={cardStyle}>
         <p>
-          Use of Oodlesnet is at your own discretion and risk.
+          Use of Store Chowk is at your own discretion and risk.
         </p>
       </div>
     </main>
