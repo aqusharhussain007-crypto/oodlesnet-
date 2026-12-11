@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
 
       <div style={cardStyle}>
         <p>
-          At <strong>Oodlesnet</strong>, your privacy is important to us. We do
+          At <strong>Store Chowk</strong>, your privacy is important to us. We do
           not collect personal information unless you voluntarily provide it.
         </p>
       </div>
@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
       <div style={cardStyle}>
         <h3>Affiliate Links</h3>
         <p>
-          Oodlesnet contains affiliate links. When you click and purchase
+          Store Chowk contains affiliate links. When you click and purchase
           through them, we may earn a commission at no extra cost to you.
         </p>
       </div>
@@ -49,7 +49,7 @@ export default function PrivacyPolicyPage() {
 
       <div style={cardStyle}>
         <p>
-          By using Oodlesnet, you agree to this Privacy Policy.
+          By using Store Chowk, you agree to this Privacy Policy.
         </p>
       </div>
     </main>
