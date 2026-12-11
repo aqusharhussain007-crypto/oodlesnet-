@@ -50,7 +50,7 @@ export default function BannerAd({ ads }) {
             cursor: "pointer",
           }}
         >
-          Decide when buying is worth it — not just where it’s cheaper.
+          Good finds. Smarter choices.
         </div>
 
         {/* Tooltip */}
@@ -88,14 +88,12 @@ export default function BannerAd({ ads }) {
             </button>
 
             <div style={{ fontWeight: 800, marginBottom: 6 }}>
-              Why OodlesNet?
+              Why Store Chowk?
             </div>
 
             <div style={{ fontSize: 14, color: "#374151", lineHeight: 1.5 }}>
-              We compare prices across stores and show confidence to help you
-              decide when buying is worth it.
-              <br />
-              Cheaper isn’t always the right time to buy.
+              Discover products across categories and explore offers to make more
+              confident shopping choices.
             </div>
 
             <div
@@ -105,7 +103,7 @@ export default function BannerAd({ ads }) {
                 color: "#6b7280",
               }}
             >
-              You always buy directly from the store.
+              Find the product, compare your options, and shop with confidence.
             </div>
           </div>
         )}
