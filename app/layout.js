@@ -4,22 +4,22 @@ import Footer from "@/components/Footer";
 import DrawerProvider from "@/components/DrawerProvider";
 
 export const metadata = {
-  metadataBase: new URL("https://www.oodlesnet.com"),
+  metadataBase: new URL("https://www.storechowk.com"),
   alternates: {
     canonical: "/",
   },
   title: {
-    default: "OodlesNet – Compare Prices & Buy Smarter",
-    template: "%s | OodlesNet",
+    default: "Store Chowk – Compare Prices & Buy Smarter",
+    template: "%s | Store Chowk",
   },
   description:
-    "Compare product prices across Amazon, Flipkart, Meesho, Ajio and other Indian stores. Discover deals and find the right price on OodlesNet.",
+    "Compare product prices across Amazon, Flipkart, Meesho, Ajio and other Indian stores. Discover deals and find the right price on Store Chowk.",
   keywords: [
     "price comparison india",
     "compare prices online",
     "best deals india",
     "cheap products online",
-    "oodlesnet",
+    "storechowk",
   ],
 
   verification: {
@@ -31,24 +31,24 @@ export const metadata = {
 
   openGraph: {
     type: "website",
-    siteName: "OodlesNet",
-    url: "https://www.oodlesnet.com/",
-    title: "OodlesNet – Compare Prices & Find Best Deals in India",
+    siteName: "Store Chowk",
+    url: "https://www.storechowk.com/",
+    title: "Store Chowk – Compare Prices & Find Best Deals in India",
     description:
-      "Compare prices across Amazon, Flipkart, Meesho, Ajio and more. Find competitive prices and trending deals on OodlesNet.",
+      "Compare prices across Amazon, Flipkart, Meesho, Ajio and more. Find competitive prices and trending deals on Store Chowk.",
     images: [
       {
         url: "/logo.png",
         width: 512,
         height: 512,
-        alt: "OodlesNet Logo",
+        alt: "Store Chowk Logo",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "OodlesNet – Compare Prices & Find Best Deals in India",
+    title: "Store Chowk – Compare Prices & Find Best Deals in India",
     description:
       "Compare prices across top Indian stores and find competitive deals.",
     images: ["/logo.png"],
