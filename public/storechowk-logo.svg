@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="120" viewBox="0 0 520 120" role="img" aria-labelledby="title desc">
+  <title id="title">Store Chowk</title>
+  <desc id="desc">Store Chowk shopping wordmark</desc>
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 14)">
+    <rect x="2" y="5" width="82" height="82" rx="22" fill="#082b45" stroke="url(#accent)" stroke-width="3"/>
+    <path d="M25 34h36M25 45h36M25 56h24" fill="none" stroke="url(#accent)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M54 66l8 8 14-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="108" y="75" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="800" letter-spacing="-2">
+    <tspan fill="#ffffff">Store</tspan><tspan fill="url(#accent)">Chowk</tspan>
+  </text>
+  <path d="M110 91h360" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+</svg>
