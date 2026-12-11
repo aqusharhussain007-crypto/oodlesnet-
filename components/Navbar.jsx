@@ -35,8 +35,8 @@ export default function Navbar() {
   function shareApp() {
     if (navigator.share) {
       navigator.share({
-        title: "Oodlesnet",
-        text: "Compare prices smarter on Oodlesnet",
+        title: "Store Chowk",
+        text: "Compare prices smarter on Store Chowk",
         url: window.location.origin,
       });
     }
@@ -80,7 +80,7 @@ export default function Navbar() {
         >
           <Image
             src="/logo.png"
-            alt="Oodlesnet"
+            alt="Store Chowk"
             width={170}
             height={56}
             priority
@@ -151,7 +151,7 @@ export default function Navbar() {
               color: "#7dd3fc",
             }}
           >
-            Oodlesnet Menu
+            Store Chowk Menu
           </h3>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
