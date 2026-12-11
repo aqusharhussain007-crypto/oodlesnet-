@@ -12,22 +12,22 @@ export async function generateMetadata({ params }) {
     mobile: {
       title: "Mobile Phone Price Comparison in India",
       description:
-        "Compare mobile phone prices from online stores in India. Discover competitive prices and deals on OodlesNet.",
+        "Compare mobile phone prices from online stores in India. Discover competitive prices and deals on Store Chowk.",
     },
     smartphone: {
       title: "Smartphone Price Comparison in India",
       description:
-        "Compare smartphone prices across online stores in India and discover current deals on OodlesNet.",
+        "Compare smartphone prices across online stores in India and discover current deals on Store Chowk.",
     },
     smartphones: {
       title: "Smartphone Price Comparison in India",
       description:
-        "Compare smartphone prices across online stores in India and discover current deals on OodlesNet.",
+        "Compare smartphone prices across online stores in India and discover current deals on Store Chowk.",
     },
     laptop: {
       title: "Laptop Price Comparison & Deals in India",
       description:
-        "Compare laptop prices from online stores in India. Explore available laptop deals on OodlesNet.",
+        "Compare laptop prices from online stores in India. Explore available laptop deals on Store Chowk.",
     },
     electronics: {
       title: "Electronics Price Comparison in India",
@@ -37,12 +37,12 @@ export async function generateMetadata({ params }) {
     "power-banks": {
       title: "Power Bank Price Comparison in India",
       description:
-        "Compare power bank prices and offers across online stores in India. Find options that match your needs on OodlesNet.",
+        "Compare power bank prices and offers across online stores in India. Find options that match your needs on Store Chowk.",
     },
     "bluetooth-speakers": {
       title: "Bluetooth Speaker Price Comparison in India",
       description:
-        "Compare Bluetooth speaker prices across online stores in India and discover available deals on OodlesNet.",
+        "Compare Bluetooth speaker prices across online stores in India and discover available deals on Store Chowk.",
     },
   };
 
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }) {
 
   const seo = categorySeo[slug] || {
     title: `${fallbackName} Price Comparison in India`,
-    description: `Compare ${fallbackName.toLowerCase()} prices across online stores in India. Discover products and deals on OodlesNet.`,
+    description: `Compare ${fallbackName.toLowerCase()} prices across online stores in India. Discover products and deals on Store Chowk.`,
   };
 
   return {
