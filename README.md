@@ -1,6 +1,6 @@
-# OodlesNet
+# Store Chowk Customer Storefront
 
-OodlesNet is a mobile-first product discovery and price-comparison website built with Next.js, React, Firebase Firestore, and deployed on Vercel.
+Store Chowk is a mobile-first product discovery and price-comparison storefront built with Next.js, React, Firebase Firestore, and deployed on Vercel.
 
 ## Working procedure for future ChatGPT-assisted changes
 
@@ -112,7 +112,7 @@ For small documentation-only updates, a direct commit to `main` may be acceptabl
 
 ## Resume instruction for a new ChatGPT chat
 
-The user may say: **“Continue OodlesNet using the README procedure.”**
+The user may say: **“Continue Store Chowk storefront using the README procedure.”**
 
 Then:
 1. Open this README and inspect the current `main` branch and latest Vercel production deployment.
