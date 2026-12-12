@@ -163,7 +163,7 @@ export default function FirestoreAdminPage() {
 
   return (
     <main style={{ maxWidth: 900, margin: "0 auto", padding: 20, color: "#e5e7eb", background: "#0b1220", minHeight: "100vh" }}>
-      <h1 style={{ fontSize: 24, fontWeight: 700 }}>OodlesNet Firestore Admin</h1>
+      <h1 style={{ fontSize: 24, fontWeight: 700 }}>Store Chowk Firestore Admin</h1>
       <p style={{ color: "#aab4c5", margin: "8px 0 20px" }}>Production access is restricted to authorized Firebase admin accounts. Every write is validated; updates and deletes are backed up and audited.</p>
       {!idToken ? (
         <form onSubmit={login} style={{ display: "grid", gap: 12, maxWidth: 420 }}>
