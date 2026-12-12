@@ -345,7 +345,6 @@ const suggestions = useMemo(() => {
                   >
                     <span>{loadingCategory === cat.slug ? `Loading ${cat.name}…` : `See all in ${cat.name}`}</span>
                     <span
-                      aria-hidden="true"
                       style={{
                         width: 38,
                         height: 38,
