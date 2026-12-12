@@ -13,14 +13,14 @@ export default function Footer() {
         background: "#0a0f1a",
         borderTop: "2px solid #00b7ff",
         boxShadow: "0 -0px 20px rgba(0, 183, 255, 0.25)",
-        color: "#cfeeff",
+        color: "#f1f5f9",
         position: "relative",
       }}
     >
       {/* Copyright */}
-      <div style={{ fontSize: "1rem", fontWeight: 500, opacity: 0.9 }}>
+      <div style={{ fontSize: "1rem", fontWeight: 500 }}>
         © {new Date().getFullYear()}{" "}
-        <span style={{ color: "#00c9ff" }}>Store Chowk</span>. All Rights Reserved.
+        <span style={{ color: "#67e8f9" }}>Store Chowk</span>. All Rights Reserved.
       </div>
 
       {/* Affiliate Disclaimer */}
@@ -28,7 +28,7 @@ export default function Footer() {
         style={{
           marginTop: 8,
           fontSize: "0.75rem",
-          opacity: 0.75,
+          color: "#e2e8f0",
           maxWidth: 520,
           marginLeft: "auto",
           marginRight: "auto",
@@ -60,13 +60,12 @@ export default function Footer() {
           gap: 18,
           flexWrap: "wrap",
           fontSize: "0.8rem",
-          opacity: 0.85,
           paddingBottom: 6,
         }}
       >
         <Link
           href="/about"
-          style={{ color: "#8fdcff", textDecoration: "none" }}
+          style={{ color: "#bae6fd", textDecoration: "none" }}
         >
           About
         </Link>
