@@ -2,7 +2,7 @@ import { collection, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase-app";
 
 export default async function sitemap() {
-  const baseUrl = "https://www.oodlesnet.com";
+  const baseUrl = "https://storechowk.com";
 
   const staticRoutes = [
     {
