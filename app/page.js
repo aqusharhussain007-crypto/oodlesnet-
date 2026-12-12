@@ -175,7 +175,7 @@ const suggestions = useMemo(() => {
   }, []);
 
   return (
-    <main className="page-container" style={{ padding: 12 }}>
+    <div className="page-container" style={{ padding: 12 }}>
       {/* SEARCH */}
       <div style={{ display: "flex", gap: 8 }}>
         <div style={{ position: "relative", flex: 1 }}>
@@ -374,7 +374,7 @@ const suggestions = useMemo(() => {
           100% { transform: translateX(0); }
         }
       `}</style>
-    </main>
+    </div>
   );
   }
   
