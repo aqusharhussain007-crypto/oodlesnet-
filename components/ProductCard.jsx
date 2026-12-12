@@ -212,7 +212,7 @@ export default function ProductCard({ product, variant }) {
             <div style={{ flex: 1, paddingTop: 28 }}>
               <h3
                 style={{
-                  color: "#0077aa",
+                  color: "#005b85",
                   fontWeight: 800,
                   fontSize: isRelated ? 14 : "1rem",
                   marginBottom: 6,
@@ -234,7 +234,7 @@ export default function ProductCard({ product, variant }) {
               <div>
                 <div
                   style={{
-                    color: "#16a34a",
+                    color: "#166534",
                     fontWeight: 800,
                     fontSize: isRelated ? 14 : "inherit",
                   }}
@@ -248,7 +248,7 @@ export default function ProductCard({ product, variant }) {
               <div>
                 <div
                   style={{
-                    color: "#2563eb",
+                    color: "#1d4ed8",
                     fontWeight: 700,
                     fontSize: isRelated ? 13 : "inherit",
                   }}
