@@ -104,7 +104,7 @@ export default function InfiniteSlider({ items = [], size = "small" }) {
                     marginTop: 6,
                     fontSize: "0.85rem",
                     fontWeight: 700,
-                    color: "#0077b6",
+                    color: "#005b85",
                     textAlign: "center",
                     lineHeight: 1.2,
                   }}
@@ -119,7 +119,7 @@ export default function InfiniteSlider({ items = [], size = "small" }) {
                       marginTop: 4,
                       fontSize: "0.8rem",
                       fontWeight: 700,
-                      color: "#16a34a",
+                      color: "#166534",
                     }}
                   >
                     ₹{lowest.toLocaleString("en-IN")}
