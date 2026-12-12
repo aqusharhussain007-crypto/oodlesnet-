@@ -90,21 +90,21 @@ export default function ContactPage() {
             <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
               <IconMail />
               <a
-                href="mailto:contact@oodlesnet.com"
+                href="mailto:support@storechowk.com"
                 style={{ color: "var(--accent, #0bbcff)", fontWeight: 600 }}
               >
-                contact@oodlesnet.com
+                support@storechowk.com
               </a>
             </div>
 
             <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
               <IconGlobe />
               <a
-                href="https://oodlesnet.com"
+                href="https://storechowk.com"
                 target="_blank"
                 style={{ color: "var(--accent, #0bbcff)", fontWeight: 600 }}
               >
-                oodlesnet.com
+                storechowk.com
               </a>
             </div>
 
