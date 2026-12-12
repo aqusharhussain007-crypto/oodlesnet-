@@ -20,6 +20,8 @@ When asked in any chat to add, edit, or remove live products or fix the site, fi
 
 ## Site and deployment
 
+**Store Chowk rebrand status:** The customer-facing brand and canonical site are being migrated to Store Chowk on the `storechowk/rebrand` working branch. The entries below identify the existing production infrastructure and are intentionally retained until the domain and production cutover are explicitly approved. Do not treat these historical OodlesNet identifiers as the public brand.
+
 - GitHub repository: [aqusharhussain007-crypto/oodlesnet-](https://github.com/aqusharhussain007-crypto/oodlesnet-)
 - Production branch: `main`
 - Production site: https://www.oodlesnet.com/
