@@ -38,7 +38,7 @@ export const metadata = {
       "Compare prices across Amazon, Flipkart, Meesho, Ajio and more. Find competitive prices and trending deals on Store Chowk.",
     images: [
       {
-        url: "/logo.png",
+        url: "/storechowk-logo.svg",
         width: 512,
         height: 512,
         alt: "Store Chowk Logo",
@@ -51,7 +51,7 @@ export const metadata = {
     title: "Store Chowk – Compare Prices & Find Best Deals in India",
     description:
       "Compare prices across top Indian stores and find competitive deals.",
-    images: ["/logo.png"],
+    images: ["/storechowk-logo.svg"],
   },
 };
 
