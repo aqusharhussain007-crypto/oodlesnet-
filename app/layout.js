@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import DrawerProvider from "@/components/DrawerProvider";
 
 export const metadata = {
-  metadataBase: new URL("https://www.storechowk.com"),
+  metadataBase: new URL("https://storechowk.com"),
   alternates: {
     canonical: "/",
   },
@@ -32,7 +32,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Store Chowk",
-    url: "https://www.storechowk.com/",
+    url: "https://storechowk.com/",
     title: "Store Chowk – Compare Prices & Find Best Deals in India",
     description:
       "Compare prices across Amazon, Flipkart, Meesho, Ajio and more. Find competitive prices and trending deals on Store Chowk.",
