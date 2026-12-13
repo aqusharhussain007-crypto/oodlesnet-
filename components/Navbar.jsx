@@ -59,8 +59,8 @@ export default function Navbar() {
     <>
       <header
         style={{
-          height: 56, // ✅ fixed height
-          padding: "0 14px",
+          height: 64,
+          padding: "0 8px 0 4px",
           display: "flex",
           alignItems: "center", // ✅ vertical centering
           justifyContent: "space-between",
