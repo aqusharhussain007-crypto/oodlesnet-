@@ -43,14 +43,7 @@ export default function Navbar() {
   }
 
   const ArrowIcon = () => (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-    >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
       <path d="M9 18l6-6-6-6" />
     </svg>
   );
@@ -60,9 +53,9 @@ export default function Navbar() {
       <header
         style={{
           height: 64,
-          padding: "0 8px 0 4px",
+          padding: "0 8px 0 0",
           display: "flex",
-          alignItems: "center", // ✅ vertical centering
+          alignItems: "center",
           justifyContent: "space-between",
           background: "linear-gradient(90deg,#021526,#041f3a)",
           position: "sticky",
@@ -70,12 +63,15 @@ export default function Navbar() {
           zIndex: 2000,
         }}
       >
-        {/* LOGO */}
         <Link
           href="/"
           style={{
             display: "flex",
-            alignItems: "center", // ✅ center logo container
+            alignItems: "center",
+            justifyContent: "flex-start",
+            margin: 0,
+            padding: 0,
+            flexShrink: 0,
           }}
         >
           <Image
@@ -88,12 +84,13 @@ export default function Navbar() {
               width: 210,
               height: 58,
               objectFit: "contain",
+              objectPosition: "left center",
               display: "block",
+              margin: 0,
             }}
           />
         </Link>
 
-        {/* MENU BUTTON */}
         <button
           onClick={() => setOpen((v) => !v)}
           style={{
@@ -113,7 +110,6 @@ export default function Navbar() {
         </button>
       </header>
 
-      {/* BACKDROP */}
       {open && (
         <div
           onClick={() => setOpen(false)}
@@ -126,7 +122,6 @@ export default function Navbar() {
         />
       )}
 
-      {/* MENU */}
       {open && (
         <div
           style={{
@@ -143,21 +138,13 @@ export default function Navbar() {
             boxShadow: "0 20px 60px rgba(0,0,0,0.45)",
           }}
         >
-          <h3
-            style={{
-              fontSize: 20,
-              fontWeight: 800,
-              marginBottom: 16,
-              color: "#7dd3fc",
-            }}
-          >
+          <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 16, color: "#7dd3fc" }}>
             Store Chowk Menu
           </h3>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <Link href="/" onClick={() => setOpen(false)}>Home</Link>
 
-            {/* CATEGORY */}
             <button
               onClick={() => {
                 setOpen(false);
@@ -175,7 +162,6 @@ export default function Navbar() {
               Categories <ArrowIcon />
             </button>
 
-            {/* FILTER */}
             <button
               onClick={() => {
                 setOpen(false);
@@ -193,7 +179,6 @@ export default function Navbar() {
               Filters <ArrowIcon />
             </button>
 
-            {/* SHARE */}
             <button
               onClick={shareApp}
               style={{
@@ -205,14 +190,7 @@ export default function Navbar() {
                 gap: 10,
               }}
             >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="18" cy="5" r="3" />
                 <circle cx="6" cy="12" r="3" />
                 <circle cx="18" cy="19" r="3" />
@@ -222,15 +200,7 @@ export default function Navbar() {
             </button>
           </div>
 
-          {/* DARK MODE */}
-          <div
-            style={{
-              marginTop: 20,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
+          <div style={{ marginTop: 20, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <span style={{ opacity: 0.85 }}>Dark Mode</span>
             <button
               onClick={toggleDark}
@@ -240,26 +210,16 @@ export default function Navbar() {
                 borderRadius: 999,
                 border: "none",
                 padding: 3,
-                background: dark
-                  ? "linear-gradient(135deg,#0ea5e9,#10b981)"
-                  : "#020617",
+                background: dark ? "linear-gradient(135deg,#0ea5e9,#10b981)" : "#020617",
                 display: "flex",
                 justifyContent: dark ? "flex-end" : "flex-start",
               }}
             >
-              <span
-                style={{
-                  width: 22,
-                  height: 22,
-                  borderRadius: "50%",
-                  background: "#fff",
-                }}
-              />
+              <span style={{ width: 22, height: 22, borderRadius: "50%", background: "#fff" }} />
             </button>
           </div>
         </div>
       )}
     </>
   );
-            }
-              
+}
