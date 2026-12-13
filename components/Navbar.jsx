@@ -85,7 +85,7 @@ export default function Navbar() {
             height={56}
             priority
             style={{
-              maxHeight: 46, // ✅ key fix
+              maxHeight: 54, // Keep the full wordmark prominent within the 56px navbar
               width: "auto",
               objectFit: "contain",
               display: "block",
