@@ -81,12 +81,12 @@ export default function Navbar() {
           <Image
             src="/logo.png"
             alt="Store Chowk"
-            width={989}
-            height={486}
+            width={180}
+            height={44}
             priority
             style={{
-              maxHeight: 54, // Fit the original PNG wordmark inside the navbar
-              width: "auto",
+              width: 180,
+              height: 44,
               objectFit: "contain",
               display: "block",
             }}
