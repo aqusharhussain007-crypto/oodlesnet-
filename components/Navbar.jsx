@@ -79,13 +79,13 @@ export default function Navbar() {
           }}
         >
           <Image
-            src="/storechowk-logo.svg"
+            src="/logo.png"
             alt="Store Chowk"
-            width={170}
-            height={56}
+            width={989}
+            height={486}
             priority
             style={{
-              maxHeight: 54, // Keep the full wordmark prominent within the 56px navbar
+              maxHeight: 54, // Fit the original PNG wordmark inside the navbar
               width: "auto",
               objectFit: "contain",
               display: "block",
